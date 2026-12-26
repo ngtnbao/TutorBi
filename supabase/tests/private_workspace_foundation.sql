@@ -7,11 +7,11 @@ declare
   relation_name text;
 begin
   foreach browser_role in array array['anon', 'authenticated'] loop
-    if has_schema_privilege(browser_role, 'app_private', 'USAGE') then
+    if browser_role = 'anon' and has_schema_privilege(browser_role, 'app_private', 'USAGE') then
       raise exception '% unexpectedly has schema access', browser_role;
     end if;
     foreach relation_name in array array['workspaces', 'workspace_memberships'] loop
-      if has_table_privilege(browser_role, format('app_private.%I', relation_name), 'SELECT,INSERT,UPDATE,DELETE') then
+      if has_table_privilege(browser_role, format('app_private.%I', relation_name), 'INSERT,UPDATE,DELETE') then
         raise exception '% unexpectedly has table privileges on %', browser_role, relation_name;
       end if;
     end loop;
@@ -81,9 +81,11 @@ begin
   exception when insufficient_privilege then null;
   end;
   begin
-    perform user_id from app_private.workspace_memberships limit 1;
-    raise exception 'Authenticated role could read memberships';
-  exception when insufficient_privilege then null;
+    if exists (select 1 from app_private.workspace_memberships) then
+      raise exception 'Authenticated user without a membership read another member';
+    end if;
+  exception when insufficient_privilege then
+    raise exception 'Authenticated role should have self-scoped membership access';
   end;
   begin
     update app_private.workspaces set name = 'Unauthorized';

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f7">
+    <title>Tutor Bi — IELTS &amp; SAT</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand"><a href="./">Tutor Bi</a><span>IELTS &amp; SAT</span></header>
+      <section id="notice" class="notice" role="status" aria-live="polite" hidden></section>
+      <section id="auth-view" class="auth-card">
+        <p class="eyebrow">YOUR LEARNING SPACE</p>
+        <h1 id="auth-title">Welcome back</h1>
+        <p id="auth-copy" class="muted">Sign in with the email address your tutor invited.</p>
+        <form id="signin-form" class="stack">
+          <label>Email<input name="email" type="email" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+          <button class="primary" type="submit">Sign in</button>
+        </form>
+        <form id="password-form" class="stack" hidden>
+          <label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button class="primary" type="submit">Set password</button>
+        </form>
+        <button id="forgot-button" class="text-button" type="button">Forgot your password?</button>
+      </section>
+
+      <section id="workspace-view" hidden>
+        <div class="workspace-heading">
+          <div><p class="eyebrow">TUTOR BI</p><h1 id="workspace-title">Your workspace</h1></div>
+          <button id="signout-button" class="quiet" type="button">Sign out</button>
+        </div>
+        <p id="workspace-copy" class="muted"></p>
+
+        <section id="invite-panel" class="panel" hidden>
+          <div class="panel-heading"><div><p class="eyebrow">STUDENT ACCOUNTS</p><h2>Invite a student</h2></div></div>
+          <form id="invite-form" class="invite-grid">
+            <label>Name<input name="full_name" autocomplete="name" maxlength="120" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Overall target<select name="target_overall" required></select></label>
+            <label>Reading target <span class="optional">optional</span><select name="target_reading"></select></label>
+            <label>Listening target <span class="optional">optional</span><select name="target_listening"></select></label>
+            <label>Writing target <span class="optional">optional</span><select name="target_writing"></select></label>
+            <label>Speaking target <span class="optional">optional</span><select name="target_speaking"></select></label>
+            <div class="form-actions"><button class="primary" type="submit">Send invitation</button><span class="muted small">The student will receive an account setup link.</span></div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow" id="list-eyebrow">STUDENTS</p><h2 id="list-title">Student targets</h2></div></div>
+          <div id="students-list" class="students-list"></div>
+        </section>
+      </section>
+      <footer>Private learning space <span>·</span> Tutor Bi</footer>
+    </main>
+    <template id="student-template">
+      <article class="student-card">
+        <div class="student-heading"><div><h3 class="student-name"></h3><p class="student-email muted"></p></div><span class="student-role"></span></div>
+        <form class="targets-form">
+          <label>Overall<select name="target_overall" required></select></label>
+          <label>Reading<select name="target_reading"></select></label>
+          <label>Listening<select name="target_listening"></select></label>
+          <label>Writing<select name="target_writing"></select></label>
+          <label>Speaking<select name="target_speaking"></select></label>
+          <button class="quiet save-targets" type="submit">Save targets</button>
+        </form>
+      </article>
+    </template>
+  </body>
+</html>

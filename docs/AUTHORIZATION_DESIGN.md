@@ -1,19 +1,20 @@
-# Proposed authorization boundaries
+# Authorization boundaries
 
-This is a design for review, not implemented security. The prototype has no working login or access control. The first implementation should default to denying access and add only the permissions required by an approved workflow.
+This file records the implemented invitation/profile slice and the remaining design requirements. The legacy prototype pages still have no login or access control and must not be used with real student data.
 
 ## Identity and trust
 
-Supabase Auth supplies the authenticated user ID. A server-managed membership record assigns a role; the browser cannot create or change that role. A tutor may access only students and content within their authorized workspace. The initial model should include a workspace ID even if there is only one tutor, so ownership is explicit rather than inferred from a global role. Privileged operations verify the user and workspace membership server-side; a service credential bypasses database policies and must exist only in trusted server environments. Never authorize from editable profile metadata or client-submitted role fields.
+Supabase Auth supplies the authenticated user ID. The private `app_private.workspace_memberships` record assigns the role; the browser cannot create or change it. `public.current_workspace_context` is a security-invoker view whose underlying RLS lets each user read only their own membership. Profile RLS lets a student read their own profile and a tutor read profiles only in a workspace where their private membership has role `tutor`. Only the tutor policy can update profiles. Column grants prevent browser role changes, workspace reassignment, and email edits. The `register_invited_student` RPC is granted only to `service_role`; the Edge Function checks the caller's membership before invoking Auth Admin invitation and that RPC. The function keeps the secret key server-side.
 
 ## Initial access matrix
 
-All rows below assume active membership in the relevant workspace. “Tutor” means an authorized tutor in that workspace, not any account with a tutor label. Students are invited by the tutor; student self-signup is not part of the first release. Only tutors may change target bands. Neither rule is implemented yet.
+All rows below assume active membership in the relevant workspace. “Tutor” means an authorized tutor in that workspace, not a user-selected role. Students are invited by the tutor; student self-signup is not part of the first release. Only tutors may change target bands. The implemented rows are marked below.
 
 | Resource or operation | Anonymous | Student | Tutor |
 | --- | --- | --- | --- |
-| Membership and roles | Deny | Read own minimal membership; no role changes | Read relevant memberships; changes only through a trusted administrative operation |
-| Student profile and targets | Deny | Read own permitted fields; no target-band changes | Read and update authorized students' permitted fields, including target bands |
+| Membership and roles | Deny | Read own membership through a security-invoker view; no role changes (implemented) | Read own membership; changes only through trusted admin operations |
+| Student profile and targets | Deny | Read own profile; target edits denied (implemented) | Read and update authorized student profiles and target bands (implemented) |
+| Student invitation | Deny | Cannot invite or create accounts | Edge Function verifies tutor membership, then invites through Auth Admin and registers role/profile server-side (implemented; email/redirect setup pending) |
 | Draft test content and source files | Deny | Deny | Read and edit authorized workspace drafts |
 | Published student-facing content | Deny | Read only content available to that student | Manage authorized workspace content through validated publishing operations |
 | Answer keys and marking configuration | Deny | Deny direct access; any later review must return only explicitly permitted information | Manage authorized workspace keys |
@@ -23,11 +24,11 @@ All rows below assume active membership in the relevant workspace. “Tutor” m
 | Returned review revisions | Deny | Read the latest returned revision of own work | Read and create authorized revisions, preserving history |
 | Private media | Deny | Read only objects tied to permitted content, with time-limited access where applicable | Access only objects tied to authorized workspace resources |
 
-No generic student insert, update, or delete permission is implied by read access. Application operations must validate record relationships, state transitions and server-side deadlines, not merely row ownership. A signed media URL, if used, is a bearer credential until expiration and must be short-lived and excluded from logs; policy tests must also verify direct object API access. Decide revocation behavior before selecting a delivery approach.
+No generic student insert, update, or delete permission is implied by read access. Authenticated users receive no profile insert/delete grant; update columns are granted, but the RLS update policy admits tutors only. The browser app keeps Auth sessions in `sessionStorage`. Application operations must validate record relationships, state transitions and server-side deadlines, not merely row ownership. A signed media URL, if used, is a bearer credential until expiration and must be short-lived and excluded from logs; policy tests must also verify direct object API access. Decide revocation behavior before selecting a delivery approach.
 
 ## Minimum executable tests before staging
 
-Use a disposable Supabase-compatible environment with fictional accounts: anonymous, two students in one workspace, a tutor there, and a tutor and student in another workspace. Run using ordinary authenticated clients as well as direct database/API access where available; never use an elevated service credential for the assertions being tested.
+The current `supabase/tests/student_profile_authorization.sql` and `student_profile_isolation_fixtures.sql` use synthetic accounts and roll back their data. They verify grants, student self-read, no student target updates, tutor same-workspace target updates, and cross-workspace isolation. They do not replace browser-level invite acceptance tests. Continue using ordinary authenticated clients as well as direct database/API access where available; never use an elevated service credential for assertions that are meant to test a browser role.
 
 1. Exercise select, insert, update and delete for each exposed table, view, function and storage path. Verify denied operations fail or reveal no rows, and verify allowed operations actually succeed.
 2. Attempt cross-student and cross-workspace reads and writes using substituted IDs, including assignment recipients, attempt responses, feedback and storage object names.
