@@ -135,6 +135,7 @@ async function loadWorkspace() {
     order: "full_name.asc",
   });
   const students = await request(`/rest/v1/student_profiles?${query}`);
+  el("students-list").replaceChildren();
   for (const student of students) renderStudent(student, isTutor);
   if (!students.length) {
     const empty = document.createElement("p");
