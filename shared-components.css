@@ -1,0 +1,127 @@
+/* Shared component colors and interaction states. */
+:root{
+  --component-surface:#fff;
+  --component-field:#fff;
+  --component-text:#26332b;
+  --component-muted:#718478;
+  --component-border:#e0e9e1;
+  --component-primary:#315c4e;
+  --component-primary-text:#fff;
+  --component-hover:#f1f6f1;
+  --component-focus:#729a7d;
+  --component-disabled:#b2bdb4;
+}
+body.dark{
+  --component-surface:#292c30;
+  --component-field:#303438;
+  --component-text:#e6eee6;
+  --component-muted:#b1c4b5;
+  --component-border:#49504b;
+  --component-primary:#8fbda0;
+  --component-primary-text:#17251a;
+  --component-hover:#38453b;
+  --component-focus:#a7cfaf;
+  --component-disabled:#76867a;
+}
+/* Neutral cards share the same surface; highlighted assignment cards retain their accent. */
+body :is(.panel,.card,.stat,.summary-card):not(.assigned-card):not(.assigned-highlight):not(.tutor){
+  background-color:var(--component-surface);
+  border:1px solid var(--component-border);
+  border-radius:11px;
+  color:var(--component-text);
+}
+body :is(dialog,.dialog,.mode-dialog,.student-dialog){
+  background-color:var(--component-surface);
+  color:var(--component-text);
+  border:1px solid var(--component-border);
+  border-radius:12px;
+}
+/* Primary and secondary actions retain their own roles. */
+body :is(button.button,button.submit,button.primary){
+  background-color:var(--component-primary);
+  color:var(--component-primary-text);
+  border:1px solid transparent;
+  border-radius:8px;
+  font-family:'DM Sans',sans-serif;
+  font-weight:700;
+}
+body :is(button.button.secondary,button.secondary,button.action,button.review,button.open,button.manage,button.notes-button,button.edit-history-button){
+  background-color:var(--component-surface);
+  color:var(--component-muted);
+  border:1px solid var(--component-border);
+  border-radius:8px;
+  font-family:'DM Sans',sans-serif;
+  font-weight:700;
+}
+body :is(button.button.secondary,button.secondary,button.action,button.review,button.open,button.manage,button.notes-button):hover:not(:disabled){
+  background-color:var(--component-hover);
+  color:var(--component-primary);
+}
+body :is(button.button,button.submit,button.primary):not(.secondary):hover:not(:disabled){filter:brightness(.94)}
+body button:disabled{cursor:not-allowed;opacity:.55}
+body :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--component-focus);outline-offset:2px}
+/* Do not reset widths, heights, dropdown arrows, or text-area resizing. */
+body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea){
+  background-color:var(--component-field);
+  color:var(--component-text);
+  border:1px solid var(--component-border);
+  border-radius:8px;
+  font-family:'DM Sans',sans-serif;
+}
+body :is(input,textarea)::placeholder{color:var(--component-muted);opacity:.78}
+body :is(input[type="checkbox"],input[type="radio"]){accent-color:#6b9474}
+body input[type="file"]{color:var(--component-muted);font-family:'DM Sans',sans-serif}
+body input[type="file"]::file-selector-button{background:var(--component-surface);color:var(--component-muted);border:1px solid var(--component-border);border-radius:7px;padding:8px 10px;margin-right:10px;font:600 10px 'DM Sans',sans-serif;cursor:pointer}
+body.dark :is(input,select,textarea){color-scheme:dark}
+/* Shared layout safeguards for long text and narrower screens. */
+.content,.main,.panel,.card,.summary-card,.stat{min-width:0}
+.panel,.card,.summary-card,.stat{overflow-wrap:anywhere}
+.topbar{min-width:0}
+@media(max-width:750px){
+  .topbar{gap:10px}
+  .topbar .top-right,.topbar .top-actions,.topbar .actions{gap:8px;min-width:0}
+}
+/* Keep dialogs inside the viewport when the prototype is displayed at 120%. */
+dialog{box-sizing:border-box;max-height:calc(100vh / 1.2 - 32px);max-width:calc(100vw / 1.2 - 32px);overflow-y:auto}
+body dialog.dialog,body dialog.mode-dialog,body dialog.student-dialog,body dialog#settings{max-height:calc(100vh / 1.2 - 32px);max-width:calc(100vw / 1.2 - 32px);overflow-y:auto}
+@media(max-width:600px){
+  .summary-cards{grid-template-columns:1fr!important;gap:1px}
+  .summary-cards .summary-card{padding:13px 15px}
+  .summary-cards .summary-value{margin:5px 0 3px}
+  .writing-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .writing-summary .summary-item:first-child{grid-column:1 / -1}
+  .writing-summary .band-summary{gap:14px}
+  .writing-summary .band-target{font-size:11px;overflow-wrap:normal;word-break:normal;min-width:80px}
+  .progress-head{flex-wrap:wrap;gap:10px}
+  .progress-head h2{flex-basis:100%}
+  .progress-head>div{justify-content:flex-start!important}
+  .reminder-top{flex-direction:column;align-items:flex-start;gap:12px}
+  .reminder .count-pill{white-space:normal;max-width:100%;text-align:left}
+  .due-list{grid-template-columns:1fr}
+  .due-item{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center}
+  .due-item .detail{min-width:0}
+  .due-item .due-time{grid-column:2;white-space:normal}
+  .due-item .due-action{grid-column:3;grid-row:1 / span 2}
+  .intro{align-items:flex-start;flex-direction:column;gap:16px}
+  .tabs{overflow-x:auto;gap:16px}
+  .tabs button{flex:none;white-space:nowrap}
+  .queue-head{align-items:flex-start;flex-direction:column}
+  .queue-head .primary{align-self:flex-start}
+  .topbar .top-actions,.topbar .top-right,.topbar .actions{flex:none}
+  .panel-head{flex-wrap:wrap}
+}
+@media(max-width:600px){
+  .heading>a.back[style]{float:none!important;display:inline-block;margin-bottom:12px}
+  .assignment{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;row-gap:10px}
+  .assignment .assignment-content{min-width:0}
+  .assignment .open{grid-column:2;justify-self:start}
+  .student-row{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+  .student-row .review{grid-column:1;justify-self:start!important}
+  .student-row .student small{overflow-wrap:normal;word-break:normal}
+}
+@media(max-width:350px){
+  .skill-stats{grid-template-columns:1fr}
+  .skill-stats .skill,.skill-stats .skill:first-child{padding:10px 0 0;border-left:0;border-top:1px solid var(--component-border)}
+  .skill-stats .skill:first-child{padding-top:0;border-top:0}
+  .skill-stats .skill-label{margin-bottom:4px}
+}

@@ -1,0 +1,28 @@
+# Foundation design and delivery status
+
+## Status
+
+The static prototype remains intact. A private GitHub repository and a local CI definition have been created. The repository has not yet been populated, and CI has not run on GitHub. No hosting, Supabase project, credentials, database, storage, or application authentication have been provisioned. The first milestone is underway, not complete.
+
+## Environment boundaries
+
+Use separate development, staging, and production Supabase projects and hosting projects. Local and staging environments use disposable accounts and fictional data only. Never connect a preview or automated test to production. Staging must have restricted access; it must not depend on obscurity or the prototype login. A hosting project must not be connected until its initial production deployment behavior and access restrictions are understood. No secrets, real student data, local browser storage, or production exports belong in version control or test fixtures.
+
+## Initial data model
+
+The implementation should link profiles to Supabase Auth user IDs. A profile has an explicitly assigned student or tutor role; users must not be able to choose or update their own role. Student attributes and targets should be separate from privileged account administration. Content should use stable test IDs and immutable published versions; answer keys must be isolated from student-readable content. Assignments link a student and a specific published version, with uniqueness and retakes enforced transactionally. Attempts, original responses, review drafts and returned revisions need distinct records and audit timestamps. Private media records reference storage objects rather than public URLs. See the deployment plan for the complete model and unresolved product rules.
+
+## Authorization and migration gate
+
+Before applying a migration, write and review explicit grants and row-level policies for every exposed table, view, function, and storage bucket. Deny access by default; test anonymous, student A, student B, and tutor operations, including cross-student writes, role escalation, unpublished reviews, answer keys, and object access. Privileged operations must validate identity and role server-side. Never trust client-provided roles or expose service-role credentials. Migrations must be versioned, tested against a disposable database, reviewed, and accompanied by a forward-fix and restore procedure. No policy or schema in this document is an implementation or a security guarantee.
+
+## Recovery design
+
+Select database backup frequency and retention after choosing a provider plan. Back up private storage objects separately, including metadata needed to reconnect them to database records. Exercise database and media restoration together in an isolated environment and record actual recovery time and data loss. The proposed four-hour recovery and 24-hour data-loss targets are unvalidated planning targets.
+
+## Next steps
+
+1. Restore usable Git tooling and inspect repository state; review files for secrets and unwanted data before committing or pushing to the private repository.
+2. Choose and scaffold the application stack with pinned dependencies, accessible shared components, and a reproducible build. Extend CI to lint, type-check, test, and build that application.
+3. Agree the first-release scope and account/role rules, then implement migrations and role-isolation tests in a disposable environment before provisioning staging.
+4. Review access and recovery designs, configure isolated staging with fake data, and prove the required tests and restore process before calling the foundation milestone complete.

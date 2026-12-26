@@ -1,0 +1,53 @@
+/* Shared Tutor Bi navigation and header styling. */
+:root{--layout-surface:#fff;--layout-ink:#26332b;--layout-muted:#77877d;--layout-border:#e4ebe4;--layout-active:#edf4ef;--layout-accent:#315c4e}
+body.dark{--layout-surface:#292c30;--layout-ink:#e6eee6;--layout-muted:#a2afa5;--layout-border:#414449;--layout-active:#383e3a;--layout-accent:#a9d0b2}
+.sidebar{box-sizing:border-box;width:232px;background:var(--layout-surface);border-right:1px solid var(--layout-border);padding:30px 18px;position:sticky;top:0;height:100vh;overflow-y:auto;align-self:start}
+.sidebar .profile,.sidebar .sidebar-bottom{display:flex;align-items:center;gap:10px;margin:0 0 31px;padding:0 10px 23px;border:0;border-bottom:1px solid var(--layout-border)}
+.sidebar .profile strong,.sidebar .user-name{font-size:12px;font-weight:700;color:var(--layout-ink)}
+.sidebar .profile small,.sidebar .user-name>span:not(#student-name){display:block;margin-top:3px;font-size:11px;font-weight:400;color:var(--layout-muted)}
+.sidebar .avatar{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e9d5c2;color:#755d4e;font-size:11px;font-weight:700}
+.sidebar .label,.sidebar .nav-label{margin:0 12px 12px;color:var(--layout-muted);font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.sidebar .nav{display:grid;gap:5px}
+.sidebar .nav a,.sidebar .nav button{box-sizing:border-box;display:flex;align-items:center;gap:13px;width:100%;margin:0;padding:12px;border:0;border-radius:8px;background:transparent;color:var(--layout-muted);font:400 14px 'DM Sans',sans-serif;line-height:1.35;text-align:left;text-decoration:none;cursor:pointer}
+.sidebar .nav a.active,.sidebar .nav button.active{background:var(--layout-active);color:var(--layout-accent);font-weight:700}
+.sidebar .nav .icon{width:19px;height:19px;flex:none;display:grid;place-items:center;font-size:17px;line-height:1}
+.sidebar .nav .icon svg{width:18px;height:18px;display:block}
+.topbar{box-sizing:border-box;height:76px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--layout-surface);border-bottom:1px solid var(--layout-border);color:var(--layout-ink)}
+.topbar .brand,.topbar .top-brand,.visual .brand,.mobile-brand{display:flex;align-items:center;gap:10px;margin:0;padding:0;color:var(--layout-ink);font:700 17px 'DM Sans',sans-serif;letter-spacing:-.5px}
+.topbar .brand small,.topbar .top-brand small,.visual .brand small,.mobile-brand small{display:block;color:#98a39c;font:700 9px 'DM Sans',sans-serif;letter-spacing:1.8px;margin-top:2px}
+.topbar .theme,.topbar .theme-toggle,.topbar #theme-toggle,.topbar #theme{box-sizing:border-box;border:1px solid var(--layout-border);border-radius:20px;background:var(--layout-surface);color:var(--layout-muted);padding:8px 11px;font:600 11px 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer}
+@media(max-width:750px){.sidebar{display:none}.topbar{height:62px}.topbar .brand,.topbar .top-brand{font-size:15px}}
+@media(max-width:750px){.app{display:block}}
+/* Consistent stacked text branding across tutor and student pages. */
+.topbar .brand,.topbar .top-brand,.visual .brand,.right .mobile-brand{display:block;color:var(--layout-ink);font:700 19px/1.05 'DM Sans',sans-serif;letter-spacing:-.5px;padding:0;margin:0}
+.topbar .brand small,.topbar .top-brand small,.visual .brand small,.right .mobile-brand small{display:block;margin-top:5px;color:#99a69d;font:700 9px/1 'DM Sans',sans-serif;letter-spacing:1.8px}
+.right .mobile-brand{display:none}
+@media(max-width:750px){.right .mobile-brand{display:block}.topbar .brand,.topbar .top-brand{font-size:17px}}
+:root{--layout-brand-name:#26332b;--layout-brand-subtitle:#77897d}
+body.dark{--layout-brand-name:#e6eee6;--layout-brand-subtitle:#a6b4aa}
+.topbar .brand,.topbar .top-brand,.visual .brand,.right .mobile-brand{color:var(--layout-brand-name)}
+.topbar .brand small,.topbar .top-brand small,.visual .brand small,.right .mobile-brand small{color:var(--layout-brand-subtitle)}
+/* Shared sidebar interaction states in both themes. */
+:root{--layout-hover:#f3f7f2;--layout-focus:#527c60}
+body.dark{--layout-hover:#333b35;--layout-focus:#a7cfaf}
+.sidebar .nav a:hover,.sidebar .nav button:hover{background:var(--layout-hover);color:var(--layout-accent)}
+.sidebar .nav a.active:hover,.sidebar .nav button.active:hover{background:var(--layout-active)}
+.sidebar .nav a:focus-visible,.sidebar .nav button:focus-visible{outline:2px solid var(--layout-focus);outline-offset:2px}
+.sidebar .nav a,.sidebar .nav button{min-height:43px}
+.sidebar .nav .icon{color:inherit}
+.mobile-nav-toggle,.mobile-nav-backdrop{display:none}
+@media(max-width:750px){
+  .mobile-nav-toggle{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:1px solid var(--layout-border);border-radius:8px;background:var(--layout-surface);color:var(--layout-ink)}
+  body.mobile-nav-open .sidebar{display:block;position:fixed;z-index:1002;top:0;left:0;height:100vh;max-height:100vh;width:min(280px,85vw);box-shadow:8px 0 28px #0004}
+  .mobile-nav-backdrop:not([hidden]){display:block;position:fixed;inset:0;background:#101a1480;z-index:1001}
+  body.mobile-nav-open{overflow:hidden}
+  .topbar .brand,.topbar .top-brand{flex:1;min-width:0;white-space:nowrap}
+  .topbar .brand small,.topbar .top-brand small{white-space:nowrap}
+  .topbar .pill,.topbar .admin{display:none}
+  .topbar .exit{display:none}
+}
+.mobile-nav-close{display:none}
+@media(max-width:750px){
+  body.mobile-nav-open .mobile-nav-close{display:grid;place-items:center;position:absolute;top:20px;right:14px;width:32px;height:32px;border:1px solid var(--layout-border);border-radius:8px;background:var(--layout-surface);color:var(--layout-ink);font-size:22px;line-height:1;cursor:pointer}
+  .sidebar .profile,.sidebar .sidebar-bottom{padding-right:42px}
+}
