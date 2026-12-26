@@ -2,7 +2,7 @@
 
 ## Status
 
-The static prototype remains intact. The initial commit has been pushed to the public GitHub repository, and its foundation checks passed on GitHub Actions. A standalone holding page is published through the manually triggered GitHub Pages workflow under `site/`; the prototype is not part of that deployment artifact. A separate Tutor Bi development project exists in Singapore. No application schema has been permanently applied, and no storage policies or application authentication have been configured. The first milestone is underway, not complete.
+The static prototype remains intact. The initial commit has been pushed to the public GitHub repository, and its foundation checks passed on GitHub Actions. A standalone holding page is published through the manually triggered GitHub Pages workflow under `site/`; the prototype is not part of that deployment artifact. A separate Tutor Bi development project exists in Singapore. Its internal workspace foundation migration has been applied and recorded; no storage policies or application authentication have been configured. The first milestone is underway, not complete.
 
 ## Environment boundaries
 
@@ -18,7 +18,7 @@ Before applying a migration, write and review explicit grants and row-level poli
 
 The proposed access matrix and test cases are in [AUTHORIZATION_DESIGN.md](AUTHORIZATION_DESIGN.md). These are design requirements awaiting implementation and review, not existing protections.
 
-The first proposed migration creates an internal-only workspace registry with no access for anonymous or authenticated browser roles. It does not implement login, workspace provisioning, student access or any application feature. An equivalent combined schema and access check succeeded in the development project's SQL editor in a rolled-back transaction; the migration itself has not been applied or registered. Run its accompanying SQL checks after applying it through a migration-aware workflow; do not use the SQL editor as a substitute for recording migration history. The development project is for fictional data only.
+The first migration creates an internal-only workspace registry with no access for anonymous or authenticated browser roles. It does not implement login, workspace provisioning, student access or any application feature. Supabase recorded it as version `20261226181247` in the development project. The accompanying SQL checks passed against that project and rolled back their fictional test data. They verify denial for database browser roles, not yet isolation among individual students or tutors. The development project is for fictional data only; future migrations should use a migration-aware workflow.
 
 ## Recovery design
 

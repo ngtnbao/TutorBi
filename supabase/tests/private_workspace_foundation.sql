@@ -32,4 +32,49 @@ begin
   exception when check_violation then null;
   end;
 end $$;
+
+-- Both browser roles must be unable to read or create workspaces, even when
+-- they address the private schema directly. No application identities have
+-- been provisioned yet, so these checks do not replace cross-user RLS tests.
+set local role anon;
+do $$
+begin
+  begin
+    perform id from app_private.workspaces limit 1;
+    raise exception 'Anonymous role could read private workspaces';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into app_private.workspaces (name) values ('Unauthorized workspace');
+    raise exception 'Anonymous role could create private workspaces';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform user_id from app_private.workspace_memberships limit 1;
+    raise exception 'Anonymous role could read memberships';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+reset role;
+
+set local role authenticated;
+do $$
+begin
+  begin
+    perform id from app_private.workspaces limit 1;
+    raise exception 'Authenticated role could read private workspaces';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into app_private.workspaces (name) values ('Unauthorized workspace');
+    raise exception 'Authenticated role could create private workspaces';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform user_id from app_private.workspace_memberships limit 1;
+    raise exception 'Authenticated role could read memberships';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+reset role;
 rollback;
