@@ -18,11 +18,11 @@ Before applying a migration, write and review explicit grants and row-level poli
 
 The proposed access matrix and test cases are in [AUTHORIZATION_DESIGN.md](AUTHORIZATION_DESIGN.md). These are design requirements awaiting implementation and review, not existing protections.
 
-The first migration creates an internal-only workspace registry with no access for anonymous or authenticated browser roles. It does not implement login, workspace provisioning, student access or any application feature. Supabase recorded it as version `20261226181247` in the development project. The accompanying SQL checks passed against that project and rolled back their fictional test data. They verify denial for database browser roles, not yet isolation among individual students or tutors. The development project is for fictional data only; future migrations should use a migration-aware workflow.
+The first migration creates an internal-only workspace registry with no access for anonymous or authenticated browser roles. It does not implement login, workspace provisioning, student access or any application feature. Supabase recorded it as version `20261226181247` in the development project. The accompanying SQL checks passed against that project and rolled back their fictional test data. They verify denial of workspace reads, inserts, updates and deletes for both browser roles, plus membership reads and privilege checks; they do not yet verify isolation among individual students or tutors. The development project is for fictional data only; future migrations should use a migration-aware workflow.
 
 The automatic RLS event-trigger function is not an application endpoint: its execute privilege is revoked from PUBLIC and browser roles. A rollback-only check verifies the function is inaccessible to those roles and that creating a public table still enables RLS. The security advisor's remaining no-policy notices are intentional while the private workspace tables deny all browser access.
 
-The `index_memberships_user_id` migration is prepared but has not been applied. Its automatic approval review could not complete because the workspace was out of credits; verify the database migration history before retrying. It addresses a performance advisory and is not required for the RLS security fix.
+The `index_memberships_user_id` migration is applied to development as version `20261226203530`. It covers the membership user foreign key; the performance advisor reports it as unused while the development tables are empty. Reassess usage after representative activity rather than removing a newly created index on that basis.
 
 ## Recovery design
 
@@ -31,5 +31,5 @@ Select database backup frequency and retention after choosing a provider plan. B
 ## Next steps
 
 1. Choose and scaffold the application stack with pinned dependencies, accessible shared components, and a reproducible build. Extend CI to lint, type-check, test, and build that application.
-2. Agree the first-release scope and account/role rules, then implement migrations and role-isolation tests in a disposable environment before provisioning staging.
+2. Implement tutor-only invitations and tutor-controlled target bands, as selected by the owner. Design the trusted invitation workflow, email delivery, and recovery process before enabling accounts. Implement role-isolation tests in a disposable environment before provisioning staging.
 3. Review access and recovery designs, configure isolated staging with fake data, and prove the required tests and restore process before calling the foundation milestone complete.

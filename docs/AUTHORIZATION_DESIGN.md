@@ -8,12 +8,12 @@ Supabase Auth supplies the authenticated user ID. A server-managed membership re
 
 ## Initial access matrix
 
-All rows below assume active membership in the relevant workspace. “Tutor” means an authorized tutor in that workspace, not any account with a tutor label. Changes to student targets by students remain a product decision and are denied until decided.
+All rows below assume active membership in the relevant workspace. “Tutor” means an authorized tutor in that workspace, not any account with a tutor label. Students are invited by the tutor; student self-signup is not part of the first release. Only tutors may change target bands. Neither rule is implemented yet.
 
 | Resource or operation | Anonymous | Student | Tutor |
 | --- | --- | --- | --- |
 | Membership and roles | Deny | Read own minimal membership; no role changes | Read relevant memberships; changes only through a trusted administrative operation |
-| Student profile and targets | Deny | Read own permitted fields; no target changes until rules are agreed | Read and update authorized students' permitted fields |
+| Student profile and targets | Deny | Read own permitted fields; no target-band changes | Read and update authorized students' permitted fields, including target bands |
 | Draft test content and source files | Deny | Deny | Read and edit authorized workspace drafts |
 | Published student-facing content | Deny | Read only content available to that student | Manage authorized workspace content through validated publishing operations |
 | Answer keys and marking configuration | Deny | Deny direct access; any later review must return only explicitly permitted information | Manage authorized workspace keys |

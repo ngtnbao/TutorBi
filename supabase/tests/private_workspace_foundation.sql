@@ -54,6 +54,16 @@ begin
     raise exception 'Anonymous role could read memberships';
   exception when insufficient_privilege then null;
   end;
+  begin
+    update app_private.workspaces set name = 'Unauthorized';
+    raise exception 'Anonymous role could update private workspaces';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    delete from app_private.workspaces;
+    raise exception 'Anonymous role could delete private workspaces';
+  exception when insufficient_privilege then null;
+  end;
 end $$;
 reset role;
 
@@ -73,6 +83,16 @@ begin
   begin
     perform user_id from app_private.workspace_memberships limit 1;
     raise exception 'Authenticated role could read memberships';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    update app_private.workspaces set name = 'Unauthorized';
+    raise exception 'Authenticated role could update private workspaces';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    delete from app_private.workspaces;
+    raise exception 'Authenticated role could delete private workspaces';
   exception when insufficient_privilege then null;
   end;
 end $$;
