@@ -249,6 +249,11 @@ el("signout-button").addEventListener("click", async () => {
 });
 
 async function start() {
+  if (location.protocol === "file:") {
+    showSignedOut();
+    showMessage("Open Tutor Bi at http://localhost:8000 so the sign-in script can run.", true);
+    return;
+  }
   const inviteOrRecovery = takeAuthTokensFromUrl();
   if (inviteOrRecovery) {
     setPasswordMode(true);
