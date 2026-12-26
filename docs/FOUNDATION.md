@@ -2,7 +2,7 @@
 
 ## Status
 
-The static prototype remains intact. A private GitHub repository and a local CI definition have been created. The repository has not yet been populated, and CI has not run on GitHub. No hosting, Supabase project, credentials, database, storage, or application authentication have been provisioned. The first milestone is underway, not complete.
+The static prototype remains intact. The initial commit has been pushed to the private GitHub repository, and its foundation checks passed on GitHub Actions. No hosting, Supabase project, credentials, database, storage, or application authentication have been provisioned. The first milestone is underway, not complete.
 
 ## Environment boundaries
 
@@ -16,13 +16,14 @@ The implementation should link profiles to Supabase Auth user IDs. A profile has
 
 Before applying a migration, write and review explicit grants and row-level policies for every exposed table, view, function, and storage bucket. Deny access by default; test anonymous, student A, student B, and tutor operations, including cross-student writes, role escalation, unpublished reviews, answer keys, and object access. Privileged operations must validate identity and role server-side. Never trust client-provided roles or expose service-role credentials. Migrations must be versioned, tested against a disposable database, reviewed, and accompanied by a forward-fix and restore procedure. No policy or schema in this document is an implementation or a security guarantee.
 
+The proposed access matrix and test cases are in [AUTHORIZATION_DESIGN.md](AUTHORIZATION_DESIGN.md). These are design requirements awaiting implementation and review, not existing protections.
+
 ## Recovery design
 
 Select database backup frequency and retention after choosing a provider plan. Back up private storage objects separately, including metadata needed to reconnect them to database records. Exercise database and media restoration together in an isolated environment and record actual recovery time and data loss. The proposed four-hour recovery and 24-hour data-loss targets are unvalidated planning targets.
 
 ## Next steps
 
-1. Restore usable Git tooling and inspect repository state; review files for secrets and unwanted data before committing or pushing to the private repository.
-2. Choose and scaffold the application stack with pinned dependencies, accessible shared components, and a reproducible build. Extend CI to lint, type-check, test, and build that application.
-3. Agree the first-release scope and account/role rules, then implement migrations and role-isolation tests in a disposable environment before provisioning staging.
-4. Review access and recovery designs, configure isolated staging with fake data, and prove the required tests and restore process before calling the foundation milestone complete.
+1. Choose and scaffold the application stack with pinned dependencies, accessible shared components, and a reproducible build. Extend CI to lint, type-check, test, and build that application.
+2. Agree the first-release scope and account/role rules, then implement migrations and role-isolation tests in a disposable environment before provisioning staging.
+3. Review access and recovery designs, configure isolated staging with fake data, and prove the required tests and restore process before calling the foundation milestone complete.
