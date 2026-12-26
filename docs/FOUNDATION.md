@@ -2,11 +2,11 @@
 
 ## Status
 
-The static prototype remains intact. The initial commit has been pushed to the private GitHub repository, and its foundation checks passed on GitHub Actions. No hosting, Supabase project, credentials, database, storage, or application authentication have been provisioned. The first milestone is underway, not complete.
+The static prototype remains intact. The initial commit has been pushed to GitHub, and its foundation checks passed on GitHub Actions. A standalone holding page and manually triggered GitHub Pages workflow are prepared under `site/`; the prototype is not part of that deployment artifact. No Supabase project, credentials, database, storage, or application authentication have been provisioned. The first milestone is underway, not complete.
 
 ## Environment boundaries
 
-Use separate development, staging, and production Supabase projects and hosting projects. Local and staging environments use disposable accounts and fictional data only. Never connect a preview or automated test to production. Staging must have restricted access; it must not depend on obscurity or the prototype login. A hosting project must not be connected until its initial production deployment behavior and access restrictions are understood. No secrets, real student data, local browser storage, or production exports belong in version control or test fixtures.
+Use separate development, staging, and production Supabase projects. Local and staging environments use disposable accounts and fictional data only. Never connect a preview or automated test to production. GitHub Pages is public and must not be treated as private staging. Staging must have restricted access; it must not depend on obscurity or the prototype login. No secrets, real student data, local browser storage, or production exports belong in version control or test fixtures.
 
 ## Initial data model
 
