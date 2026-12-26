@@ -20,6 +20,10 @@ The proposed access matrix and test cases are in [AUTHORIZATION_DESIGN.md](AUTHO
 
 The first migration creates an internal-only workspace registry with no access for anonymous or authenticated browser roles. It does not implement login, workspace provisioning, student access or any application feature. Supabase recorded it as version `20261226181247` in the development project. The accompanying SQL checks passed against that project and rolled back their fictional test data. They verify denial for database browser roles, not yet isolation among individual students or tutors. The development project is for fictional data only; future migrations should use a migration-aware workflow.
 
+The automatic RLS event-trigger function is not an application endpoint: its execute privilege is revoked from PUBLIC and browser roles. A rollback-only check verifies the function is inaccessible to those roles and that creating a public table still enables RLS. The security advisor's remaining no-policy notices are intentional while the private workspace tables deny all browser access.
+
+The `index_memberships_user_id` migration is prepared but has not been applied. Its automatic approval review could not complete because the workspace was out of credits; verify the database migration history before retrying. It addresses a performance advisory and is not required for the RLS security fix.
+
 ## Recovery design
 
 Select database backup frequency and retention after choosing a provider plan. Back up private storage objects separately, including metadata needed to reconnect them to database records. Exercise database and media restoration together in an isolated environment and record actual recovery time and data loss. The proposed four-hour recovery and 24-hour data-loss targets are unvalidated planning targets.
